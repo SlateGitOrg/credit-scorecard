@@ -1,0 +1,40 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "credit-scorecard"
+version = "0.1.0"
+description = "Credit application scorecard with reject inference scored against simulated outcomes of declined applicants."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.12"
+authors = [{ name = "credit-scorecard contributors" }]
+keywords = ["credit-risk", "credit-scoring", "reject-inference", "weight-of-evidence", "scikit-learn"]
+dependencies = [
+  "numpy>=1.26",
+  "scipy>=1.11",
+  "pandas>=2.1",
+  "scikit-learn>=1.10",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.17"]
+
+[project.scripts]
+credit-scorecard = "credit_scorecard.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/credit_scorecard"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["error"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = [".tmp", ".venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
